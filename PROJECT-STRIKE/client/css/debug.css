@@ -1,0 +1,25 @@
+#debug-panel{position:fixed;top:2vh;right:2vw;width:min(320px,90vw);z-index:60;pointer-events:auto;
+  background:rgba(13,15,28,.94);border:1px solid var(--amber);border-radius:4px;padding:.9rem 1rem;
+  display:flex;flex-direction:column;gap:.7rem;max-height:96vh;overflow-y:auto;box-shadow:0 0 24px rgba(255,200,61,.18)}
+#debug-panel.locked .ch-list,#debug-panel.locked .ch-actions{opacity:.4}
+.ch-head{display:flex;justify-content:space-between;align-items:center;letter-spacing:.15em;color:var(--amber)}
+.ch-key{border:1px solid var(--amber);border-radius:3px;padding:0 .5rem;font-weight:700}
+.ch-note{font-size:.8rem;color:var(--muted)}
+.ch-list{display:flex;flex-direction:column;gap:.35rem}
+.ch-row{display:flex;align-items:center;gap:.7rem;padding:.45rem .6rem;border:1px solid var(--line);border-radius:3px;background:#0a0c18;text-align:left}
+.ch-row:hover:not(:disabled){border-color:var(--amber)}
+.ch-row:disabled{cursor:not-allowed}
+.ch-sw{flex:none;width:34px;height:18px;border-radius:9px;background:#232846;position:relative;transition:.15s}
+.ch-sw::after{content:"";position:absolute;left:2px;top:2px;width:14px;height:14px;border-radius:50%;background:var(--muted);transition:.15s}
+.ch-row.on{border-color:var(--green)}
+.ch-row.on .ch-sw{background:rgba(61,255,154,.35)}
+.ch-row.on .ch-sw::after{left:18px;background:var(--green)}
+.ch-txt{display:flex;flex-direction:column}
+.ch-txt small{color:var(--muted);font-size:.75rem}
+.ch-actions{display:grid;grid-template-columns:repeat(3,1fr);gap:.4rem}
+.ch-actions button{padding:.5rem .3rem;border:1px solid var(--line);border-radius:3px;background:#0a0c18;font-size:.8rem}
+.ch-actions button:hover:not(:disabled){border-color:var(--cyan);color:var(--cyan)}
+.ch-actions button:disabled{cursor:not-allowed}
+.ch-foot{font-size:.75rem;color:var(--muted);text-align:center}
+#debug-badge{position:fixed;top:1.2vh;left:1.5vw;z-index:6;pointer-events:none;color:var(--amber);border:1px solid var(--amber);
+  padding:.1rem .6rem;font-size:.8rem;letter-spacing:.2em;background:rgba(6,7,13,.6)}

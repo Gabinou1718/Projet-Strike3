@@ -1,0 +1,16 @@
+# Déploiement Render (https://render.com) : "New > Blueprint" sur le dépôt Git du projet
+services:
+  - type: web
+    name: project-strike
+    runtime: node
+    plan: free
+    buildCommand: npm install --omit=dev
+    startCommand: node server/server.js
+    healthCheckPath: /healthz
+    envVars:
+      - key: NODE_VERSION
+        value: "20"
+      - key: TRUST_PROXY
+        value: "1"
+      - key: FORCE_HTTPS
+        value: "1"

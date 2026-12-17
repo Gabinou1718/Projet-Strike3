@@ -1,0 +1,44 @@
+#shop{position:fixed;inset:0;z-index:55;display:flex;flex-direction:column;gap:1.1rem;padding:3vh 4vw;
+  background:rgba(6,7,13,.9);backdrop-filter:blur(6px);overflow-y:auto}
+.shop-top{display:flex;align-items:center;gap:2.2rem;border-bottom:1px solid var(--line);padding-bottom:.9rem}
+.shop-title{font-size:2rem;font-weight:700;letter-spacing:.2em;color:var(--cyan);display:flex;flex-direction:column;line-height:1.1}
+.shop-title small{font-size:.8rem;letter-spacing:.1em;color:var(--muted);font-weight:400}
+.shop-stat{display:flex;flex-direction:column}
+.shop-stat span{font-size:.75rem;letter-spacing:.2em;color:var(--muted)}
+.shop-stat b{font-size:2rem;color:var(--amber);line-height:1.1}
+#shop-tm{color:var(--text)}
+.shop-btns{margin-left:auto;display:flex;gap:.7rem}
+.shop-btns button{padding:.7rem 1.3rem;border:1px solid var(--line);border-radius:3px;background:#0a0c18;letter-spacing:.12em}
+.shop-btns button:hover:not(:disabled){border-color:var(--cyan);color:var(--cyan)}
+.shop-btns .shop-ready{border-color:var(--green);color:var(--green);font-weight:700}
+.shop-btns .shop-ready:hover:not(:disabled){background:rgba(61,255,154,.12)}
+.shop-btns button:disabled{opacity:.5;cursor:default}
+kbd{border:1px solid var(--muted);border-radius:3px;padding:0 .35rem;font-size:.8rem;margin-left:.3rem}
+.shop-load{display:flex;gap:2rem;color:var(--muted);font-size:.85rem;letter-spacing:.1em}
+.shop-load div{display:flex;flex-direction:column}
+.shop-load b{color:var(--text);font-size:1.1rem;letter-spacing:.05em}
+.shop-cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.2rem;flex:1;align-items:start}
+.shop-col{display:flex;flex-direction:column;gap:.6rem}
+.shop-col h3{font-size:.85rem;letter-spacing:.25em;text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:.4rem}
+.shop-card{position:relative;display:flex;flex-direction:column;gap:.15rem;text-align:left;padding:.8rem 1rem 1.9rem;
+  border:1px solid var(--line);border-radius:4px;background:#0a0c18;transition:.12s}
+.shop-card b{font-size:1.15rem;letter-spacing:.06em;padding-right:4.5rem}
+.shop-card small{color:var(--muted);font-size:.78rem}
+.shop-card em{position:absolute;left:1rem;bottom:.55rem;font-style:normal;font-size:.72rem;letter-spacing:.18em;color:var(--cyan)}
+.shop-price{position:absolute;right:.9rem;top:.75rem;color:var(--amber);font-weight:700;font-size:1.05rem}
+.shop-card:hover:not(:disabled){border-color:var(--cyan);background:#10142a;transform:translateY(-2px)}
+.shop-card.eq{border-color:var(--green)}
+.shop-card.eq em{color:var(--green)}
+.shop-card.sell em{color:var(--amber)}
+.shop-card.poor{opacity:.55}
+.shop-card.poor .shop-price,.shop-card.poor em{color:var(--pink)}
+.shop-card:disabled{cursor:not-allowed}
+.shop-foot{text-align:center;color:var(--muted);font-size:.8rem}
+@media (max-width:1000px){.shop-cols{grid-template-columns:repeat(2,minmax(0,1fr))}.shop-top{flex-wrap:wrap}}
+
+/* HUD : crédits et bouclier */
+#hud-eco{position:absolute;left:2vw;bottom:calc(3vh + 5.6rem);display:flex;gap:1rem;align-items:baseline;font-weight:700;letter-spacing:.08em}
+#hud-eco #eco-cr{color:var(--amber);font-size:1.3rem}
+#hud-eco #eco-cr::before{content:"◆ ";font-size:.8em}
+#hud-eco #eco-sh{color:var(--cyan);font-size:.95rem}
+#center-msg .hint{display:block;font-size:1rem;letter-spacing:.2em;color:var(--muted);margin-top:.5rem}
